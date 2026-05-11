@@ -1,0 +1,40 @@
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Secrets
+.env
+**/.env
+!.env.example
+
+# Claude Code project
+.claude/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Logs & dumps
+*.log
+*.sql
+*.dump
+*.tmp
+
+# Project docs
+docs/
+Design_leadOps/
+DESIGN-SPEC.md
+PLAN.md
+PRD.md
+SPEC.md
+TECH-STACK.md
+UX-JOURNEYS.md
+TZ.md
+
+# OS
+Thumbs.db

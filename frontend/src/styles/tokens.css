@@ -1,0 +1,18 @@
+:root {
+  --bg: oklch(97% 0.018 70);
+  --surface: oklch(99% 0.008 70);
+  --fg: oklch(22% 0.02 50);
+  --muted: oklch(50% 0.018 50);
+  --border: oklch(90% 0.014 70);
+  --accent: oklch(64% 0.13 28);
+  --good: oklch(63% 0.12 145);
+  --warn: oklch(74% 0.14 78);
+  --bad: oklch(63% 0.15 28);
+  --paper: color-mix(in oklch, var(--surface), var(--bg) 42%);
+  --shadow: 0 24px 80px color-mix(in oklch, var(--accent), transparent 84%);
+  --radius: 16px;
+  --font-display:
+    'Tiempos Headline', 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-body:
+    'Söhne', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}

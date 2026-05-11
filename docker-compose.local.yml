@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: leadops-postgres
+    environment:
+      POSTGRES_USER: leadops
+      POSTGRES_PASSWORD: leadops
+      POSTGRES_DB: leadops
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leadops -d leadops"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: leadops-backend
+    environment:
+      DATABASE_URL: postgresql://leadops:leadops@postgres:5432/leadops
+      SECRET_KEY: h4VH6V26q-CSQUCuj6cX5A85WpfpXUv9ntrx6SpOBfo
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 1440
+      FRONTEND_ORIGIN: http://localhost:4173
+      ENABLE_SWAGGER: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: leadops-frontend
+    ports:
+      - "4173:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

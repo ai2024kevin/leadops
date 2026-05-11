@@ -1,0 +1,38 @@
+@media (max-width: 1050px) {
+  .public-services {
+    grid-template-columns: 1fr;
+  }
+  .form-section {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .public-nav {
+    padding: 14px 18px;
+  }
+  .public-hero {
+    padding: 48px 18px 32px;
+  }
+  .public-hero h2 {
+    font-size: clamp(32px, 10vw, 52px);
+  }
+  .public-services {
+    padding: 0 18px 40px;
+  }
+  .form-section {
+    padding: 0 18px 48px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-card {
+    padding: 20px;
+  }
+  .footer {
+    padding: 48px 18px 32px;
+  }
+}

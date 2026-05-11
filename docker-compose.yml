@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    container_name: leadops-backend
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - SECRET_KEY=${SECRET_KEY}
+      - JWT_ALGORITHM=${JWT_ALGORITHM:-HS256}
+      - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES:-1440}
+      - FRONTEND_ORIGIN=${FRONTEND_ORIGIN:-https://leadops.digitai.icu}
+      - ENABLE_SWAGGER=${ENABLE_SWAGGER:-false}
+    networks:
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.leadops-api.rule=Host(`leadops.digitai.icu`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.leadops-api.entrypoints=websecure"
+      - "traefik.http.routers.leadops-api.tls.certresolver=letsencrypt"
+      - "traefik.http.services.leadops-api.loadbalancer.server.port=8000"
+
+  frontend:
+    build: ./frontend
+    container_name: leadops-frontend
+    networks:
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.leadops-web.rule=Host(`leadops.digitai.icu`)"
+      - "traefik.http.routers.leadops-web.entrypoints=websecure"
+      - "traefik.http.routers.leadops-web.tls.certresolver=letsencrypt"
+      - "traefik.http.services.leadops-web.loadbalancer.server.port=3000"
+
+networks:
+  dokploy-network:
+    external: true

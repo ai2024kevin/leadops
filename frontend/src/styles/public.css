@@ -1,0 +1,202 @@
+.public-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 32px;
+}
+.public-nav-brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.public-hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 32px 64px;
+  position: relative;
+}
+.public-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -120px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--accent), transparent 84%),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.public-hero h2 {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 1.08;
+  max-width: 720px;
+}
+.public-hero p {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 560px;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.public-services {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.service-card {
+  min-height: 210px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.service-card h3 {
+  font-size: 20px;
+}
+.service-card p {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}
+.service-card .budget {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.form-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+.form-intro h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.12;
+}
+.form-intro p {
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.6;
+}
+.form-intro ul {
+  list-style: none;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.form-intro ul li::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 10px;
+}
+.form-intro ul li {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.form-card {
+  padding: 32px;
+  position: sticky;
+  top: 24px;
+}
+.form-card h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+.form-card .btn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.success-msg {
+  display: none;
+  text-align: center;
+  padding: 48px 24px;
+}
+.success-msg.active {
+  display: block;
+}
+.success-msg h3 {
+  font-size: 28px;
+  color: var(--good);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 25%,
+    var(--border) 50%,
+    var(--paper) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.footer {
+  background: linear-gradient(
+    180deg,
+    var(--fg),
+    color-mix(in oklch, var(--fg), black 60%)
+  );
+  color: color-mix(in oklch, var(--bg), white 20%);
+  padding: 64px 32px 40px;
+  margin-top: 40px;
+}
+.footer-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.footer h3 {
+  color: var(--surface);
+  font-size: 18px;
+}
+.footer p,
+.footer a {
+  font-size: 14px;
+  color: color-mix(in oklch, var(--bg), white 40%);
+  line-height: 1.6;
+}
+.footer-bottom {
+  max-width: 1280px;
+  margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in oklch, var(--bg), white 12%);
+  font-size: 13px;
+  color: color-mix(in oklch, var(--bg), white 30%);
+}

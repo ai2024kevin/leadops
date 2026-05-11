@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LeadOps — премиальный сервис обработки заказов. Оставьте заявку и получите персональное предложение."
+    />
+    <meta property="og:title" content="LeadOps — обработка заказов" />
+    <meta
+      property="og:description"
+      content="Оставьте заявку и получите персональное предложение."
+    />
+    <meta property="og:type" content="website" />
+    <title>LeadOps</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/public.css" />
+    <link rel="stylesheet" href="/src/styles/animations.css" />
+    <link rel="stylesheet" href="/src/styles/responsive.css" />
+    <link rel="stylesheet" href="/src/styles/admin.css" />
+  </head>
+  <body>
+    <div id="public-entry">
+      <nav class="public-nav">
+        <span class="public-nav-brand">LeadOps</span>
+      </nav>
+
+      <section class="public-hero">
+        <h2>Мы превращаем заявки в клиентов</h2>
+        <p>
+          Оставьте заявку и получите индивидуальное предложение, рассчитанное
+          под ваш бизнес.
+        </p>
+      </section>
+
+      <section class="public-services" id="services-grid">
+        <div class="service-card card skeleton"></div>
+        <div class="service-card card skeleton"></div>
+        <div class="service-card card skeleton"></div>
+      </section>
+
+      <section class="form-section">
+        <div class="form-intro">
+          <h2>Начните сейчас</h2>
+          <p>
+            Заполните форму — мы проанализируем вашу задачу и подготовим
+            персональное предложение в течение 24 часов.
+          </p>
+          <ul>
+            <li>Индивидуальный подход к каждому проекту</li>
+            <li>Прозрачные условия сотрудничества</li>
+            <li>Команда экспертов с опытом от 5 лет</li>
+          </ul>
+        </div>
+
+        <form class="form-card panel" id="lead-form" novalidate>
+          <h3>Оставить заявку</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="service_id">Услуга</label>
+              <select id="service_id" name="service_id"></select>
+            </div>
+            <div class="field">
+              <label for="name">Имя *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                autocomplete="name"
+              />
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+              />
+            </div>
+            <div class="field">
+              <label for="company">Компания</label>
+              <input
+                type="text"
+                id="company"
+                name="company"
+                autocomplete="organization"
+              />
+            </div>
+            <div class="field">
+              <label for="company_size">Размер компании</label>
+              <select id="company_size" name="company_size">
+                <option value="">—</option>
+                <option value="до 20">до 20 сотрудников</option>
+                <option value="20–100">20–100 сотрудников</option>
+                <option value="100–250">100–250 сотрудников</option>
+                <option value="250+">250+ сотрудников</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="role">Роль</label>
+              <select id="role" name="role">
+                <option value="">—</option>
+                <option value="Собственник / CEO">Собственник / CEO</option>
+                <option value="Операционный директор">
+                  Операционный директор
+                </option>
+                <option value="Маркетинг">Маркетинг</option>
+                <option value="Ассистент">Ассистент</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">Бюджет</label>
+              <select id="budget" name="budget">
+                <option value="">—</option>
+                <option value="до 300 тыс ₽">до 300 тыс ₽</option>
+                <option value="300–700 тыс ₽">300–700 тыс ₽</option>
+                <option value="700 тыс–1 млн ₽">700 тыс–1 млн ₽</option>
+                <option value="1–3 млн ₽">1–3 млн ₽</option>
+                <option value="3 млн ₽+">3 млн ₽+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="deadline">Срок</label>
+              <select id="deadline" name="deadline">
+                <option value="">—</option>
+                <option value="Нужно в течение месяца">В течение месяца</option>
+                <option value="1–3 месяца">1–3 месяца</option>
+                <option value="Не определён">Не определён</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="source">Источник</label>
+              <select id="source" name="source">
+                <option value="">—</option>
+                <option value="Поиск">Поиск</option>
+                <option value="Рекомендация">Рекомендация</option>
+                <option value="Соцсети">Соцсети</option>
+                <option value="Реклама">Реклама</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top: 16px; grid-column: 1 / -1">
+            <label for="task">Описание задачи</label>
+            <textarea
+              id="task"
+              name="task"
+              rows="4"
+              placeholder="Опишите вашу задачу — чем подробнее, тем точнее будет наше предложение"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Отправить заявку
+          </button>
+        </form>
+
+        <div class="success-msg" id="success-msg">
+          <h3>&#10003; Заявка отправлена</h3>
+          <p style="color: var(--muted); margin-top: 8px">
+            Мы свяжемся с вами в ближайшее время.
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-grid">
+          <div>
+            <h3>LeadOps</h3>
+            <p>
+              Премиальный сервис обработки заказов.<br />Индивидуальный подход к
+              каждому клиенту.
+            </p>
+          </div>
+          <div>
+            <h3>Контакты</h3>
+            <p>
+              По вопросам сотрудничества:<br /><a
+                href="mailto:hello@leadops.digitai.icu"
+                >hello@leadops.digitai.icu</a
+              >
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          &copy; 2026 LeadOps. Все права защищены.
+        </div>
+      </footer>
+    </div>
+
+    <div id="admin-entry" style="display: none" class="admin-layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">LeadOps</div>
+        <nav class="sidebar-nav">
+          <button data-nav="dashboard" class="active">Дашборд</button>
+          <button data-nav="services">Услуги</button>
+          <button data-nav="metrics">Метрики</button>
+        </nav>
+        <div class="sidebar-footer">
+          <span id="admin-name">—</span>
+          <button
+            class="btn"
+            id="btn-logout"
+            style="margin-top: 8px; width: 100%"
+          >
+            Выйти
+          </button>
+        </div>
+      </aside>
+
+      <div style="flex: 1; display: flex; flex-direction: column">
+        <div class="topbar">
+          <div>
+            <h1>Админ-панель</h1>
+            <span class="crumb">Дашборд</span>
+          </div>
+          <button class="hamburger">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <main class="workspace" id="workspace">
+          <div class="screen active" id="screen-dashboard">
+            <p style="color: var(--muted)">Загрузка...</p>
+          </div>
+          <div class="screen" id="screen-detail"></div>
+          <div class="screen" id="screen-services"></div>
+          <div class="screen" id="screen-metrics"></div>
+          <div class="screen" id="screen-login"></div>
+        </main>
+      </div>
+
+      <div class="mobile-overlay"></div>
+      <div class="mobile-panel">
+        <button data-nav="dashboard" class="active">Дашборд</button>
+        <button data-nav="services">Услуги</button>
+        <button data-nav="metrics">Метрики</button>
+        <button id="btn-logout-mobile">Выйти</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/api.js"></script>
+    <script type="module" src="/src/js/tracker.js"></script>
+    <script type="module" src="/src/js/public.js"></script>
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>
